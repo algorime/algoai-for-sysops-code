@@ -25,6 +25,7 @@ import { ThreadWorkspaceDialogHost } from "../components/chat/ThreadWorkspaceDia
 import { ConfirmDialogHost } from "../components/ConfirmDialogHost";
 import { WorktreeLayoutApprovalDialogHost } from "../components/WorktreeLayoutApprovalDialogHost";
 import { AlgoAiWelcomeSplash } from "../components/AlgoAiWelcomeSplash";
+import { AlgoAiVersionBanner } from "../components/AlgoAiVersionBanner";
 import { DevReplayHost } from "../components/DevReplayHost";
 import { FirstRunGate } from "../components/onboarding/FirstRunGate";
 import { ConnectOnboardingDialog } from "../components/cloud/ConnectOnboardingDialog";
@@ -243,6 +244,7 @@ function RootRouteBranch() {
         >
           {appHosts}
           <AlgoAiWelcomeSplash />
+          <AlgoAiVersionBanner />
           {primaryEnvironmentAuthenticated ? (
             <EventRouter skipInitialBootstrapNavigation={returningFromWelcome} />
           ) : null}
