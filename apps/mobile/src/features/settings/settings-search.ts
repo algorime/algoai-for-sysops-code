@@ -227,6 +227,8 @@ const SETTINGS_SEARCH_TERMS = {
     msg({ context: "settings search keyword" })`privacy`,
     msg({ context: "settings search keyword" })`terms`,
     msg({ context: "settings search keyword" })`open source licenses`,
+    msg({ context: "settings search keyword" })`based on t3 code`,
+    msg({ context: "settings search keyword" })`algoai for sysops`,
   ],
 } satisfies Partial<Record<SettingsPageTarget | "account", readonly (string | Msg)[]>>;
 const termsById: ReadonlyMap<string, readonly (string | Msg)[]> = new Map(
