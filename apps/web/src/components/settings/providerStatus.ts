@@ -74,7 +74,9 @@ export function getProviderSummary(
       headline: resolve(msg({ context: "provider status" })`Disabled`),
       detail:
         provider.message ??
-        resolve(msg("This provider is installed but disabled for new sessions in AlgoAI for SysOps.")),
+        resolve(
+          msg("This provider is installed but disabled for new sessions in AlgoAI for SysOps."),
+        ),
     };
   }
   if (welcomeAgentState(provider, null) === "checking") {
