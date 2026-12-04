@@ -62,6 +62,7 @@ The branded web client is served on `algodev01` at `https://100.100.0.12:3780` (
 | `algoai-v0.1.9-4`  | `algoai/v0.1.9`  | `v0.1.9`      | downloads at /downloads/; first Android app (APK version code 29909730)     |
 | `algoai-v0.1.11-1` | `algoai/v0.1.11` | `v0.1.11`     | aligned to server 0.1.11; fork's text adapted to upstream's translations    |
 | `algoai-v0.1.11-2` | `algoai/v0.1.11` | `v0.1.11`     | Android app starts and pairs over HTTPS (Expo project ID, proxy headers)    |
+| `algoai-v0.1.13-1` | `algoai/v0.1.13` | `v0.1.13`     | aligned to server 0.1.13; three conflicts resolved, no new renames          |
 
 ## Changes
 
