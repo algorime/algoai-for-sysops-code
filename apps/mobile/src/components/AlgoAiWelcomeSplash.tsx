@@ -33,12 +33,12 @@ export function AlgoAiWelcomeSplash() {
         >
           <Pressable
             accessibilityRole="link"
-            accessibilityLabel={gt("Algorime website")}
+            accessibilityLabel={gt`Algorime website`}
             onPress={() => void Linking.openURL(ALGORIME_URL)}
           >
             <Image
               source={BUILT_BY_ALGORIME_SOURCE}
-              accessibilityLabel={gt("Built by Algorime")}
+              accessibilityLabel={gt`Built by Algorime`}
               contentFit="contain"
               style={{ width: 240, height: 96 }}
             />
