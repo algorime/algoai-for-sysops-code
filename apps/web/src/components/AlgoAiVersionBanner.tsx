@@ -62,7 +62,7 @@ export function AlgoAiVersionBanner() {
             </T>
           </AlertDescription>
           <AlertAction>
-            <Button variant="ghost" size="icon-sm" aria-label={gt("Close")} onClick={close}>
+            <Button variant="ghost" size="icon-sm" aria-label={gt`Close`} onClick={close}>
               <XIcon />
             </Button>
           </AlertAction>

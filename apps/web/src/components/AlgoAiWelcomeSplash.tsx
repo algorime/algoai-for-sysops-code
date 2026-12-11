@@ -36,10 +36,10 @@ export function AlgoAiWelcomeSplash() {
             href={ALGORIME_URL}
             target="_blank"
             rel="noreferrer noopener"
-            aria-label={gt("Algorime website")}
+            aria-label={gt`Algorime website`}
             className="rounded-xl outline-hidden ring-ring focus-visible:ring-2 focus-visible:ring-inset"
           >
-            <img src={builtByAlgorimeUrl} alt={gt("Built by Algorime")} className="h-28 w-auto" />
+            <img src={builtByAlgorimeUrl} alt={gt`Built by Algorime`} className="h-28 w-auto" />
           </a>
           {/* The dialog title and description styles are too small for a welcome screen. */}
           <h2
