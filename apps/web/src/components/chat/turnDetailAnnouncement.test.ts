@@ -165,7 +165,12 @@ describe("nextTurnDetailAnnouncement", () => {
     { level: "messages", spoken: ["AlgoAI for SysOps: first", "AlgoAI for SysOps: second"] },
     {
       level: "everything",
-      spoken: ["Running git", "AlgoAI for SysOps: first", "Reading a.ts", "AlgoAI for SysOps: second"],
+      spoken: [
+        "Running git",
+        "AlgoAI for SysOps: first",
+        "Reading a.ts",
+        "AlgoAI for SysOps: second",
+      ],
     },
   ])("says each message and step once at the $level level", ({ level, spoken }) => {
     expect(speak(level, turn)).toEqual(spoken);
