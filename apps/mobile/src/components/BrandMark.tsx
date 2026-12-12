@@ -34,7 +34,7 @@ export function BrandMark(props: { readonly compact?: boolean; readonly stageLab
       <View className="gap-1">
         <View className="flex-row items-center gap-2">
           <Text className="text-lg font-t3-bold tracking-[-0.4px] text-foreground">
-            AlgoAI for SysOps
+            AlgoAI for SysOps/DevOps
           </Text>
           {stageLabel ? (
             <View className="rounded-full bg-subtle px-2 py-1">

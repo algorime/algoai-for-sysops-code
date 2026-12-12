@@ -547,7 +547,7 @@ async function armAgentAwarenessLiveActivityForLocalWorkNow(input: {
     const activity = startAgentLiveActivity(
       {
         text: agentActivityText(1, m),
-        title: "AlgoAI for SysOps",
+        title: "AlgoAI for SysOps/DevOps",
         subtitle: m(msg("Agent work in progress")),
         activeCount: 1,
         updatedAt: nowIso,

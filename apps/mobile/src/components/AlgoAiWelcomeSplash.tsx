@@ -47,7 +47,7 @@ export function AlgoAiWelcomeSplash() {
             role="heading"
             className="text-center text-2xl font-t3-bold tracking-[-0.4px] text-foreground"
           >
-            <T>AlgoAI for SysOps and DevOps</T>
+            <T>AlgoAI for SysOps/DevOps</T>
           </Text>
           <View className="gap-2">
             <Text className="text-center text-base text-foreground-muted">

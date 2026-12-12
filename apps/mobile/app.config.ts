@@ -76,7 +76,7 @@ const RELEASE_ASSETS = {
 
 const VARIANT_CONFIG = {
   development: {
-    appName: "AlgoAI for SysOps Dev",
+    appName: "AlgoAI for SysOps/DevOps Dev",
     scheme: "algoai-sysops-dev",
     iosBundleIdentifier: "it.algorime.algoai.sysops.dev",
     androidPackage: "it.algorime.algoai.sysops.dev",
@@ -84,7 +84,7 @@ const VARIANT_CONFIG = {
     assets: DEVELOPMENT_ASSETS,
   },
   preview: {
-    appName: "AlgoAI for SysOps Preview",
+    appName: "AlgoAI for SysOps/DevOps Preview",
     scheme: "algoai-sysops-preview",
     iosBundleIdentifier: "it.algorime.algoai.sysops.preview",
     androidPackage: "it.algorime.algoai.sysops.preview",
@@ -92,7 +92,7 @@ const VARIANT_CONFIG = {
     assets: PREVIEW_ASSETS,
   },
   production: {
-    appName: "AlgoAI for SysOps",
+    appName: "AlgoAI for SysOps/DevOps",
     scheme: "algoai-sysops",
     iosBundleIdentifier: "it.algorime.algoai.sysops",
     androidPackage: "it.algorime.algoai.sysops",
@@ -235,7 +235,7 @@ const sharingPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
 // Match iOS PostScript names on Android so RN and the native composer share fonts before runtime loading.
 
 const microphonePermission =
-  "Allow AlgoAI for SysOps to use your microphone for voice input and video recording.";
+  "Allow AlgoAI for SysOps/DevOps to use your microphone for voice input and video recording.";
 
 const config: ExpoConfig = {
   name: variant.appName,
@@ -280,11 +280,11 @@ const config: ExpoConfig = {
         NSAllowsArbitraryLoads: true,
       },
       NSLocalNetworkUsageDescription:
-        "Allow AlgoAI for SysOps to connect to T3 Code servers on your local network or tailnet.",
+        "Allow AlgoAI for SysOps/DevOps to connect to T3 Code servers on your local network or tailnet.",
       // Built with the iOS 27 SDK, only view controllers can hide or style the status bar.
       UIViewControllerBasedStatusBarAppearance: true,
       NSPhotoLibraryAddUsageDescription:
-        "Allow AlgoAI for SysOps to save images and videos to your photo library.",
+        "Allow AlgoAI for SysOps/DevOps to save images and videos to your photo library.",
       // System picture in picture needs background audio to start and survive outside the app.
       UIBackgroundModes: ["audio"],
       ITSAppUsesNonExemptEncryption: false,
@@ -415,7 +415,7 @@ const config: ExpoConfig = {
       "expo-camera",
       {
         cameraPermission:
-          "Allow AlgoAI for SysOps to use your camera to scan pairing QR codes and capture photos and videos to attach.",
+          "Allow AlgoAI for SysOps/DevOps to use your camera to scan pairing QR codes and capture photos and videos to attach.",
         microphonePermission,
         barcodeScannerEnabled: true,
         recordAudioAndroid: true,

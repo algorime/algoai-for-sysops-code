@@ -131,7 +131,7 @@ function AppSettingsSection() {
   );
 
   return (
-    <SettingsSection title="AlgoAI for SysOps">
+    <SettingsSection title="AlgoAI for SysOps/DevOps">
       <SettingsRow icon="internaldrive" label={gt`Client Storage`} target="SettingsClientStorage" />
       <SettingsRow icon="stethoscope" label={gt`Diagnostics`} target="SettingsDiagnostics" />
       <SettingsRow

@@ -758,7 +758,7 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
   };
   const header = (
     <WorkspaceListHeader
-      accessibilityLabel={gt`${{ appName: "AlgoAI for SysOps" }}, Threads`}
+      accessibilityLabel={gt`${{ appName: "AlgoAI for SysOps/DevOps" }}, Threads`}
       onOpenEnvironments={props.onOpenEnvironmentSettings}
       onOpenSettings={props.onOpenSettings}
       search={{

@@ -206,7 +206,7 @@ export function HomeRouteScreen() {
   return (
     <>
       <WorkspaceListHeader
-        accessibilityLabel={gt`AlgoAI for SysOps, Threads`}
+        accessibilityLabel={gt`AlgoAI for SysOps/DevOps, Threads`}
         onOpenEnvironments={() => openSettings(navigation, "SettingsEnvironments")}
         search={{
           value: searchQuery,
