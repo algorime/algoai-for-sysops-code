@@ -280,8 +280,9 @@ export function startAppServices(): AppRouter {
 
   if (isElectron) {
     syncDocumentElectronPlatformClasses(navigator.platform);
-    syncDocumentWindowControlsOverlayClass();
   }
+  // AlgoAI for SysOps: the installed web app also asks for the window controls overlay (manifest).
+  syncDocumentWindowControlsOverlayClass();
 
   syncDocumentPinchZoomAttribute();
   installDesktopPasteAsText(window.desktopBridge, window);

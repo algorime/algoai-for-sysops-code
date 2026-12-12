@@ -2037,6 +2037,36 @@ code {
   -webkit-app-region: initial;
 }
 
+/* AlgoAI for SysOps: the web app installed from the browser draws its header in
+   the title bar (window controls overlay). Its top bars drag the window, and the
+   page headers keep clear of the native window buttons. */
+.wco:not(.electron)
+  :is(
+    [data-sidebar-titlebar],
+    [data-chat-header],
+    [data-workspace-page-header],
+    [data-right-panel-tabbar]
+  ) {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+.wco:not(.electron)
+  :is(
+    [data-sidebar-titlebar],
+    [data-chat-header],
+    [data-workspace-page-header],
+    [data-right-panel-tabbar]
+  )
+  :is(button, input, textarea, select, a, [role="button"], [role="tab"], [tabindex]) {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.wco:not(.electron) :is([data-chat-header], [data-workspace-page-header]) {
+  padding-right: max(var(--workspace-gutter-end), var(--workspace-native-controls-inset));
+}
+
 /* Keep parent scrollbar styles off iframe owners to avoid WebKit resize loops: https://webkit.org/b/324485 */
 :where(:not(iframe))::-webkit-scrollbar {
   width: var(--app-scrollbar-width);
