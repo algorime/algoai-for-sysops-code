@@ -629,8 +629,8 @@ function ManagedCodexSetup({
       <div className="flex w-full flex-col items-start gap-3 text-xs leading-relaxed text-muted-foreground">
         <p>
           <T>
-            If sign-in doesn't return to AlgoAI for SysOps, paste the URL from the final localhost
-            page.
+            If sign-in doesn't return to AlgoAI for SysOps/DevOps, paste the URL from the final
+            localhost page.
           </T>
         </p>
         <form

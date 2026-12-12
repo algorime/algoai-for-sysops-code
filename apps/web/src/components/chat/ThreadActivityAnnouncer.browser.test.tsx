@@ -84,9 +84,9 @@ describe("ThreadActivityAnnouncer", () => {
 
     expect(heard).toEqual([
       ["Working", ""],
-      ["Working", "AlgoAI for SysOps: Checking the repo"],
-      ["Needs approval", "AlgoAI for SysOps: Checking the repo"],
-      ["Needs approval", "AlgoAI for SysOps: Checking the repo"],
+      ["Working", "AlgoAI for SysOps/DevOps: Checking the repo"],
+      ["Needs approval", "AlgoAI for SysOps/DevOps: Checking the repo"],
+      ["Needs approval", "AlgoAI for SysOps/DevOps: Checking the repo"],
       ["Needs approval", "Running rg"],
     ]);
   });

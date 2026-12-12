@@ -42,7 +42,7 @@ export function AlgoAiVersionBanner() {
           <TriangleAlertIcon />
           <AlertTitle>
             <T>
-              AlgoAI for SysOps is <Var>{APP_VERSION}</Var>, the T3 server is{" "}
+              AlgoAI for SysOps/DevOps is <Var>{APP_VERSION}</Var>, the T3 server is{" "}
               <Var>{serverVersion}</Var>
             </T>
           </AlertTitle>
