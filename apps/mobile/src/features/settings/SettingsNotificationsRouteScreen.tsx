@@ -446,7 +446,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
 
     Dialog.alert(
       gt`Disable notifications`,
-      gt`Open system Settings to disable notifications for ${{ product: "AlgoAI for SysOps" }}.`,
+      gt`Open system Settings to disable notifications for ${{ product: "AlgoAI for SysOps/DevOps" }}.`,
       [
         { text: gt`Cancel`, style: "cancel" },
         { text: gt`Open Settings`, onPress: () => void Linking.openSettings() },
@@ -611,7 +611,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
                 void openAndroidLiveUpdateSettings().catch(() => {
                   Dialog.alert(
                     gt`Couldn't open Settings`,
-                    gt`Open Android Settings, select ${{ product: "AlgoAI for SysOps" }}, then enable Live Updates in Notifications.`,
+                    gt`Open Android Settings, select ${{ product: "AlgoAI for SysOps/DevOps" }}, then enable Live Updates in Notifications.`,
                   );
                 });
               }}
