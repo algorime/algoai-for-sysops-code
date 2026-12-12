@@ -37,7 +37,7 @@ export function MultipleAccountsNote({
         <p>
           <T>
             We do not recommend managing multiple <Var>{providerName}</Var> accounts in AlgoAI for
-            SysOps.{" "}
+            SysOps/DevOps.{" "}
             <a
               href={MULTIPLE_ACCOUNTS_FAQ_URL}
               target="_blank"

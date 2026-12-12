@@ -196,7 +196,7 @@ function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
         AlgoAI{" "}
         <span className={onBackdrop ? "text-white/70" : "text-muted-foreground"}>
           {/* oxlint-disable-next-line t3code/no-untranslated-copy -- product name */}
-          for SysOps
+          for SysOps/DevOps
         </span>
       </span>
     </span>

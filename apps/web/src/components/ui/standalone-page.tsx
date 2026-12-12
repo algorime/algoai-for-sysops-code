@@ -28,7 +28,7 @@ export function StandalonePageHeader({
           <AlgorimeMark className="size-6 shrink-0" />
           <span className="text-lg font-medium tracking-tight">
             {/* oxlint-disable-next-line t3code/no-untranslated-copy -- product name */}
-            <span className="text-foreground">AlgoAI</span> for SysOps
+            <span className="text-foreground">AlgoAI</span> for SysOps/DevOps
           </span>
         </span>
         {context ? <span className="text-sm">{context}</span> : null}
