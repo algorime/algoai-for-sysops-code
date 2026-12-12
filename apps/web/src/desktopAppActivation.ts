@@ -85,7 +85,7 @@ export async function handleDesktopAppActivationRequest(
       return failure(
         request.requestId,
         "project-create-failed",
-        errorMessage(error, "AlgoAI for SysOps could not add the project."),
+        errorMessage(error, "AlgoAI for SysOps/DevOps could not add the project."),
       );
     }
   }
@@ -99,7 +99,7 @@ export async function handleDesktopAppActivationRequest(
       return failure(
         request.requestId,
         "thread-open-failed",
-        "AlgoAI for SysOps could not open a new thread for the project.",
+        "AlgoAI for SysOps/DevOps could not open a new thread for the project.",
       );
     }
     return {
@@ -113,7 +113,7 @@ export async function handleDesktopAppActivationRequest(
     return failure(
       request.requestId,
       "thread-open-failed",
-      errorMessage(error, "AlgoAI for SysOps could not open a new thread for the project."),
+      errorMessage(error, "AlgoAI for SysOps/DevOps could not open a new thread for the project."),
     );
   }
 }

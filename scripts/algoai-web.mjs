@@ -81,7 +81,7 @@ function serveDownload(req, res, pathname) {
       .join("");
     res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" });
     return res.end(
-      `<!doctype html><meta name="viewport" content="width=device-width"><title>AlgoAI for SysOps downloads</title><h1>AlgoAI for SysOps downloads</h1><ul>${items}</ul>`,
+      `<!doctype html><meta name="viewport" content="width=device-width"><title>AlgoAI for SysOps/DevOps downloads</title><h1>AlgoAI for SysOps/DevOps downloads</h1><ul>${items}</ul>`,
     );
   }
   const filePath = NodePath.join(downloadsRoot, name);

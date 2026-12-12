@@ -150,7 +150,10 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
     }).catch(() => null);
     if (opened === null) {
       openedLinkKeys.delete(locationKey);
-      setState({ status: "failed", message: gt`AlgoAI for SysOps could not open a new thread.` });
+      setState({
+        status: "failed",
+        message: gt`AlgoAI for SysOps/DevOps could not open a new thread.`,
+      });
       return;
     }
     setState({ status: "opened" });

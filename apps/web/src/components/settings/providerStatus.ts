@@ -75,7 +75,9 @@ export function getProviderSummary(
       detail:
         provider.message ??
         resolve(
-          msg("This provider is installed but disabled for new sessions in AlgoAI for SysOps."),
+          msg(
+            "This provider is installed but disabled for new sessions in AlgoAI for SysOps/DevOps.",
+          ),
         ),
     };
   }

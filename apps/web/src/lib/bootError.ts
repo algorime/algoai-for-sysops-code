@@ -281,7 +281,7 @@ export function showBootError(error: unknown) {
   };
 
   const message = element("div", {}, [
-    element("h1", { textContent: "AlgoAI for SysOps failed to start" }),
+    element("h1", { textContent: "AlgoAI for SysOps/DevOps failed to start" }),
     element("p", {
       textContent: offline
         ? "This browser appears to be offline. Check the connection, then reload."
@@ -355,7 +355,7 @@ export function showBootError(error: unknown) {
   );
 
   const issue = new URL(ISSUE_URL);
-  issue.searchParams.set("title", "AlgoAI for SysOps failed to start");
+  issue.searchParams.set("title", "AlgoAI for SysOps/DevOps failed to start");
   issue.searchParams.set("area", "apps/web");
   issue.searchParams.set("version", `${environment.version} (${environment.channel})`);
   issue.searchParams.set("environment", `${environment.surface}, ${environment.platform}`);

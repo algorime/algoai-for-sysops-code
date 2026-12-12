@@ -493,11 +493,12 @@ function ManagedCodexSetup({
             ? installation?.installedVersion
               ? installation?.source === "local"
                 ? gt`Using your installed Codex · v${{ version: installation.installedVersion }}.`
-                : gt`Managed by AlgoAI for SysOps · v${{ version: installation.installedVersion }}.`
+                : gt`Managed by AlgoAI for SysOps/DevOps · v${{ version: installation.installedVersion }}.`
               : installation?.source === "local"
                 ? gt`Using your installed Codex.`
-                : gt`Managed by AlgoAI for SysOps.`
-            : (installation?.message ?? gt`AlgoAI for SysOps downloads and manages Codex for you.`);
+                : gt`Managed by AlgoAI for SysOps/DevOps.`
+            : (installation?.message ??
+              gt`AlgoAI for SysOps/DevOps downloads and manages Codex for you.`);
   const accountDescription = finishingSignIn ? (
     gt`Finishing sign-in...`
   ) : installActive ? (
@@ -575,8 +576,8 @@ function ManagedCodexSetup({
       <div className="flex w-full flex-col gap-3 text-xs leading-relaxed text-muted-foreground">
         <p>
           <T>
-            If sign-in doesn't return to AlgoAI for SysOps, paste the URL from the final localhost
-            page.
+            If sign-in doesn't return to AlgoAI for SysOps/DevOps, paste the URL from the final
+            localhost page.
           </T>
         </p>
         <form
@@ -853,7 +854,7 @@ export function CodexManagedRuntimeFields({
     <>
       <SettingsRow
         title={gt`Binary path`}
-        description={gt`Selected by AlgoAI for SysOps.`}
+        description={gt`Selected by AlgoAI for SysOps/DevOps.`}
         control={
           <div className="w-full sm:w-80">
             <Input

@@ -394,7 +394,7 @@ function bootstrapTitlePlugin(): Plugin {
         hostedAppChannel: configuredHostedAppChannel,
         development,
       });
-      const title = formatAppDisplayName({ baseName: "AlgoAI for SysOps", stageLabel });
+      const title = formatAppDisplayName({ baseName: "AlgoAI for SysOps/DevOps", stageLabel });
       return html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
     },
   };
