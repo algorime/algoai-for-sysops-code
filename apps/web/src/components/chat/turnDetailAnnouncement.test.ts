@@ -162,14 +162,17 @@ describe("nextTurnDetailAnnouncement", () => {
 
   it.each<{ level: ScreenReaderAnnouncements; spoken: ReadonlyArray<string> }>([
     { level: "status", spoken: [] },
-    { level: "messages", spoken: ["AlgoAI for SysOps: first", "AlgoAI for SysOps: second"] },
+    {
+      level: "messages",
+      spoken: ["AlgoAI for SysOps/DevOps: first", "AlgoAI for SysOps/DevOps: second"],
+    },
     {
       level: "everything",
       spoken: [
         "Running git",
-        "AlgoAI for SysOps: first",
+        "AlgoAI for SysOps/DevOps: first",
         "Reading a.ts",
-        "AlgoAI for SysOps: second",
+        "AlgoAI for SysOps/DevOps: second",
       ],
     },
   ])("says each message and step once at the $level level", ({ level, spoken }) => {
@@ -183,6 +186,6 @@ describe("nextTurnDetailAnnouncement", () => {
         frame("Running git", [said("first")]),
         frame("Reading a.ts", [said("first"), said("second", true, true)]),
       ]),
-    ).toEqual(["AlgoAI for SysOps: second", "Reading a.ts"]);
+    ).toEqual(["AlgoAI for SysOps/DevOps: second", "Reading a.ts"]);
   });
 });

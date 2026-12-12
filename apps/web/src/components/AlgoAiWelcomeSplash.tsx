@@ -46,7 +46,7 @@ export function AlgoAiWelcomeSplash() {
             id="algoai-welcome-title"
             className="text-3xl leading-tight font-semibold tracking-tight"
           >
-            <T>AlgoAI for SysOps and DevOps</T>
+            <T>AlgoAI for SysOps/DevOps</T>
           </h2>
           <div
             id="algoai-welcome-description"
