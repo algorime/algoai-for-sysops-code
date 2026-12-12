@@ -61,7 +61,7 @@ export function ListSearchToolbar(props: {
   }, [searching, closeSearch, navigation, isTabActive, section]);
   return (
     <AppBar
-      title="AlgoAI for SysOps"
+      title="AlgoAI for SysOps/DevOps"
       titleContent={
         <WorkspaceConnectionTitle
           grow

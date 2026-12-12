@@ -42,7 +42,7 @@ export function CompactBrandTitle(
         props.fit && showStage ? (event) => setFullWidth(event.nativeEvent.layout.width) : undefined
       }
       aria-level={1}
-      accessibilityLabel={props.accessibilityLabel ?? gt`AlgoAI for SysOps, Threads`}
+      accessibilityLabel={props.accessibilityLabel ?? gt`AlgoAI for SysOps/DevOps, Threads`}
       accessible
       role="heading"
       className="flex-row items-center gap-1.5"
@@ -60,7 +60,7 @@ export function CompactBrandTitle(
         className="font-t3-medium text-foreground"
         style={{ fontSize: 19 * scale, letterSpacing: -0.4 * scale }}
       >
-        AlgoAI for SysOps
+        AlgoAI for SysOps/DevOps
       </Text>
       {showStage ? (
         <View
