@@ -4,7 +4,8 @@
 # the clone, which points at the worktree of the version being served.
 #   scripts/algoai-update.sh --check    report whether client and server versions match
 #   scripts/algoai-update.sh --notify   as --check, and open a vault issue when they do not
-#   scripts/algoai-update.sh            make algoai/v<server>, build it, switch the service
+#   scripts/algoai-update.sh            make algoai/v<server>, build it, switch the service; worktrees
+#                                       older than the served one are removed first
 # The update stops before switching on any conflict git cannot resolve from an earlier
 # resolution (rerere), or on a failed build; the old client keeps running. Run it again after
 # resolving the conflict: it resumes on the existing branch.
@@ -64,6 +65,20 @@ esac
 old_branch="algoai/v$client"
 new_branch="algoai/v$server"
 worktree="$parent/$name-v$server"
+
+# Only the served version and the new one are kept: older worktrees are removed when they have
+# nothing uncommitted and their branch is on the fork. Their branches and tags stay.
+for old in "$parent/$name"-v*; do
+  [ -d "$old" ] || continue
+  case "$old" in "$parent/$name-v$client" | "$worktree") continue ;; esac
+  old_name="$(git -C "$old" branch --show-current 2>/dev/null)" || continue
+  if [ -n "$(git -C "$old" status --porcelain)" ] ||
+    [ -n "$(git -C "$old" rev-list "origin/$old_name..HEAD" 2>/dev/null || echo unpushed)" ]; then
+    log "keeping $old: it has uncommitted or unpushed work"
+  else
+    git -C "$repo" worktree remove "$old" && log "removed the old worktree $old"
+  fi
+done
 
 git -C "$repo" fetch --quiet upstream --tags
 git -C "$repo" rev-parse --quiet --verify "refs/tags/v$server" >/dev/null ||
