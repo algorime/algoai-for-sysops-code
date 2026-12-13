@@ -25,7 +25,7 @@ git diff v0.1.9 algoai/v0.1.9
 The T3 server updates itself; the client must follow, because its build must match the server's version. `scripts/algoai-update.sh` (change 8) does it:
 
 1. It reads the server's version from `~/.t3/runtime/service-state.json` and the client's from the `algoai-for-sysops-code-current` symlink next to the clone, which points at the served worktree `algoai-for-sysops-code-v<version>`.
-2. It fetches upstream's tags, makes `algoai/v<new>` from tag `v<new>` in a new worktree and cherry-picks our commits from `algoai/v<old>`. Where upstream changed the same lines, git reuses a resolution recorded earlier (`rerere`, often recorded on `main`); otherwise the script stops, and the old client keeps running.
+2. It fetches upstream's tags, removes the worktrees older than the served one (only when they hold nothing uncommitted or unpushed; their branches and tags stay), makes `algoai/v<new>` from tag `v<new>` in a new worktree and cherry-picks our commits from `algoai/v<old>`. Where upstream changed the same lines, git reuses a resolution recorded earlier (`rerere`, often recorded on `main`); otherwise the script stops, and the old client keeps running.
 3. After a stop, resolve the conflict in the new worktree (keep upstream's change, re-apply ours) and run the script again: it resumes on the existing branch.
 4. It installs, builds, points the symlink at the new worktree, restarts `algoai-web.service`, checks that the new build is served (or switches back) and tags it `algoai-v<new>-1`.
 
