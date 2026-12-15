@@ -66,6 +66,7 @@ The branded web client is served on `algodev01` at `https://100.100.0.12:3780` (
 | `algoai-v0.1.15-1` | `algoai/v0.1.15` | `v0.1.15`     | aligned to server 0.1.15; Android APK version code 29950381                 |
 | `algoai-v0.1.15-2` | `algoai/v0.1.15` | `v0.1.15`     | named AlgoAI for SysOps/DevOps; installed web app's title bar; APK 29951549 |
 | `algoai-v0.1.16-1` | `algoai/v0.1.16` | `v0.1.16`     | aligned to server 0.1.16; Android APK version code 29954447                 |
+| `algoai-v0.1.16-2` | `algoai/v0.1.16` | `v0.1.16`     | Android app opens office documents in another app; APK 29955764             |
 
 ## Changes
 
