@@ -93,6 +93,7 @@ import {
 } from "./filePath";
 import { useWorkspaceFileAssetUrlState } from "./workspaceFileAssetUrl";
 import { MOBILE_FULL_FILE_MAX_BYTES, useFullFileText } from "./useFullFileText";
+import { externalAppMimeType } from "../../lib/algoaiExternalApp";
 
 function FilesBrowserHeader(props: {
   readonly projectName: string;
@@ -244,6 +245,8 @@ function FileContent(props: {
   readonly resolveVideoUri: () => Promise<string | null>;
   readonly fileContents: string | null;
   readonly fileError: string | null;
+  /** AlgoAI for SysOps: set for office documents, which open in another app. */
+  readonly openInExternalApp?: (() => void) | null;
   readonly relativePath: string;
   readonly threadId: ThreadId | null;
   readonly initialLine: number | null;
@@ -280,6 +283,19 @@ function FileContent(props: {
     isAudioFile ||
     isEpubFile ||
     (props.activeMode === "preview" && (isImageFile || isBrowserFile));
+
+  if (props.openInExternalApp) {
+    return (
+      <View className="flex-1 items-center justify-center bg-sheet px-6">
+        <EmptyState
+          title={basename(props.relativePath)}
+          detail={gt`This app cannot show this document. Open it with another app on your phone.`}
+          actionLabel={gt`Open with another app`}
+          onAction={props.openInExternalApp}
+        />
+      </View>
+    );
+  }
 
   if (needsAssetUrl && props.previewFailure !== null) {
     return (
@@ -723,6 +739,8 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
     relativePath !== null && !isVideoFile && isWorkspaceBrowserPreviewPath(relativePath);
   const isImageFile =
     relativePath !== null && !isVideoFile && isWorkspaceImagePreviewPath(relativePath);
+  // AlgoAI for SysOps: office documents open in another app on the phone.
+  const externalMimeType = relativePath !== null ? externalAppMimeType(relativePath) : null;
   const canPreview =
     relativePath !== null &&
     (isMarkdownPreviewFile(relativePath) ||
@@ -772,7 +790,12 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
   const assetPreviewPath =
     !metadataPending &&
     directoryPath === null &&
-    (isBrowserFile || isImageFile || isVideoFile || isAudioFile || isEpubFile)
+    (isBrowserFile ||
+      isImageFile ||
+      isVideoFile ||
+      isAudioFile ||
+      isEpubFile ||
+      externalMimeType !== null)
       ? relativePath
       : null;
   const assetPreview = useWorkspaceFileAssetUrlState({
@@ -786,7 +809,9 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
   // The server reads only UTF-8. Like web, a file it rejects is decoded from its downloaded bytes,
   // which covers GBK/GB18030; mobile never saves, so the decoded text cannot rewrite the file.
   const needsDecodedText =
-    isProjectReadFileError(fileQuery.failure) && fileQuery.failure.failure === "binary_file";
+    externalMimeType === null &&
+    isProjectReadFileError(fileQuery.failure) &&
+    fileQuery.failure.failure === "binary_file";
   const decodedTextResource = useMemo<AssetResource | null>(() => {
     if (!needsDecodedText || targetPath === null || relativePath === null) return null;
     if (threadId !== null) {
@@ -850,6 +875,18 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
         }
       : undefined;
   const mediaActions = useMediaActions(mediaSource);
+  const externalResource = externalMimeType !== null ? assetPreview.resource : null;
+  const openInExternalApp =
+    environmentId !== null && relativePath !== null && externalResource !== null
+      ? () =>
+          setFullScreenPreview({
+            kind: "document",
+            name: basename(relativePath),
+            mimeType: externalMimeType ?? "application/octet-stream",
+            environmentId,
+            resource: externalResource,
+          })
+      : null;
   const videoSource: MediaVideoPreviewSource | null =
     environmentId !== null &&
     relativePath !== null &&
@@ -1096,6 +1133,15 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
               }),
           } as const)
         : null,
+      openInExternalApp
+        ? ({
+            id: "open-external-app",
+            title: gt`Open with another app`,
+            icon: "arrow.up.left.and.arrow.down.right",
+            inline: false,
+            onPress: openInExternalApp,
+          } as const)
+        : null,
       isBrowserFile && typeof assetPreviewUri === "string"
         ? ({
             id: "open-browser",
@@ -1244,6 +1290,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
           resolveVideoUri={assetPreview.refresh}
           fileContents={fileContents}
           fileError={decodedTextPending ? null : fileQuery.error}
+          openInExternalApp={openInExternalApp}
           initialLine={targetLine}
           relativePath={relativePath}
           threadId={threadId}
