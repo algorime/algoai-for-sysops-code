@@ -67,6 +67,7 @@ The branded web client is served on `algodev01` at `https://100.100.0.12:3780` (
 | `algoai-v0.1.15-2` | `algoai/v0.1.15` | `v0.1.15`     | named AlgoAI for SysOps/DevOps; installed web app's title bar; APK 29951549 |
 | `algoai-v0.1.16-1` | `algoai/v0.1.16` | `v0.1.16`     | aligned to server 0.1.16; Android APK version code 29954447                 |
 | `algoai-v0.1.16-2` | `algoai/v0.1.16` | `v0.1.16`     | Android app opens office documents in another app; APK 29955764             |
+| `algoai-v0.1.16-3` | `algoai/v0.1.16` | `v0.1.16`     | panel buttons clickable in the web app installed from Edge                  |
 
 ## Changes
 
@@ -171,7 +172,7 @@ The branded web client is served on `algodev01` at `https://100.100.0.12:3780` (
 
 ### 12. The installed web app draws its own title bar (from `v0.1.15`)
 
-- **What:** the web manifest asks for the window controls overlay (`display_override`), so the web app installed from Edge or Chrome has no separate title bar: its header sits beside the window buttons, as in T3's desktop app, instead of a second bar repeating the name. The overlay class, which upstream sets only in the desktop app, is set in the web app too; the top bars (sidebar title, chat header, page headers, right panel tabs) drag the window, their buttons and links stay clickable, and the page headers keep clear of the window buttons. Edge's own app menu ("…") stays next to the window buttons. A browser tab is unchanged.
+- **What:** the web manifest asks for the window controls overlay (`display_override`), so the web app installed from Edge or Chrome has no separate title bar: its header sits beside the window buttons, as in T3's desktop app, instead of a second bar repeating the name. The overlay class, which upstream sets only in the desktop app, is set in the web app too; the top bars (sidebar title, chat header, page headers, right panel tabs) drag the window, their buttons and links stay clickable, and the page headers keep clear of the window buttons. As upstream does for the desktop app, the bars' children do not inherit the drag: Chromium would otherwise lay their drag rectangles over the fixed panel buttons (thread details, terminal, right panel), which then took no clicks in Edge (fixed in `algoai-v0.1.16-3`). Edge's own app menu ("…") stays next to the window buttons. A browser tab is unchanged.
 - **Why:** without it the installed app showed the browser's title bar over the app's header, with the name twice; with the overlay but no drag areas the window could not be moved.
 - **Files:** `apps/web/public/manifest.webmanifest`, `apps/web/src/appInit.tsx` (overlay class outside the desktop-only block), `apps/web/src/index.css` (drag areas and right padding under `.wco:not(.electron)`), `apps/web/src/components/WorkspacePageHeader.tsx` and `components/sidebar/SidebarChrome.tsx` (one data attribute each).
 
