@@ -2051,6 +2051,22 @@ code {
   app-region: drag;
 }
 
+/* As for `.drag-region` above: children would inherit the drag and lay drag rectangles over the
+   fixed panel controls, which then stop taking clicks. */
+@layer base {
+  .wco:not(.electron)
+    :is(
+      [data-sidebar-titlebar],
+      [data-chat-header],
+      [data-workspace-page-header],
+      [data-right-panel-tabbar]
+    )
+    > * {
+    -webkit-app-region: initial;
+    app-region: initial;
+  }
+}
+
 .wco:not(.electron)
   :is(
     [data-sidebar-titlebar],
