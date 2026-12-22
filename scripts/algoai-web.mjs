@@ -38,11 +38,35 @@ const ORIGIN_PRESERVING_PREFIXES = new Set(["/oauth", "/.well-known", "/mcp", "/
 const proxiedPrefix = (pathname) =>
   PROXIED_PREFIXES.find((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 
+// Cookies span ports, so :3773 and this front would share a browser session: the server's
+// cookies get the prefix here, and only prefixed ones reach it, without the prefix.
+const COOKIE_PREFIX = "algoai_";
+
+const toBackendCookies = (header) =>
+  (header ?? "")
+    .split(";")
+    .map((cookie) => cookie.trim())
+    .filter((cookie) => cookie.startsWith(COOKIE_PREFIX))
+    .map((cookie) => cookie.slice(COOKIE_PREFIX.length))
+    .join("; ");
+
+const toBrowserSetCookies = (setCookies, encrypted) =>
+  setCookies.map((cookie) => {
+    const renamed = `${COOKIE_PREFIX}${cookie.trimStart()}`;
+    return encrypted && !/;\s*secure\s*(;|$)/i.test(renamed) ? `${renamed}; Secure` : renamed;
+  });
+
 // The server rebuilds request URLs (DPoP proofs, OAuth, pairing) from Host and X-Forwarded-Proto,
 // so a TLS request must say so, and a DPoP-signed one (the mobile app) keeps its Host: otherwise
 // the proof, signed for https://<this front>, fails as an invalid credential.
 const backendHeaders = (req, prefix) => {
-  const headers = { ...req.headers, "x-forwarded-proto": req.socket.encrypted ? "https" : "http" };
+  const { cookie: _browserCookies, ...requestHeaders } = req.headers;
+  const cookie = toBackendCookies(req.headers.cookie);
+  const headers = {
+    ...requestHeaders,
+    ...(cookie === "" ? {} : { cookie }),
+    "x-forwarded-proto": req.socket.encrypted ? "https" : "http",
+  };
   return ORIGIN_PRESERVING_PREFIXES.has(prefix) || req.headers.dpop !== undefined
     ? headers
     : { ...headers, host: `${backend.host}:${backend.port}` };
@@ -158,7 +182,11 @@ function handleRequest(req, res) {
       headers: backendHeaders(req, prefix),
     },
     (upstreamRes) => {
-      res.writeHead(upstreamRes.statusCode ?? 502, upstreamRes.headers);
+      const headers = { ...upstreamRes.headers };
+      if (headers["set-cookie"] !== undefined) {
+        headers["set-cookie"] = toBrowserSetCookies(headers["set-cookie"], req.socket.encrypted);
+      }
+      res.writeHead(upstreamRes.statusCode ?? 502, headers);
       upstreamRes.pipe(res);
     },
   );
