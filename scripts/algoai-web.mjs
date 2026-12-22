@@ -56,6 +56,20 @@ const toBrowserSetCookies = (setCookies, encrypted) =>
     return encrypted && !/;\s*secure\s*(;|$)/i.test(renamed) ? `${renamed}; Secure` : renamed;
   });
 
+// Before the prefix, this front left Secure t3_session* cookies, which HTTP :3773 cannot
+// overwrite, so its pairing timed out. Expire them once per browser, then leave :3773's alone.
+const LEGACY_CLEARED = `${COOKIE_PREFIX}legacy_cookies_cleared`;
+const legacyCookieClears = (req) => {
+  const names = (req.headers.cookie ?? "").split(";").map((cookie) => cookie.trim().split("=")[0]);
+  if (!req.socket.encrypted || names.includes(LEGACY_CLEARED)) return [];
+  return [
+    ...names
+      .filter((name) => name.startsWith("t3_session"))
+      .map((name) => `${name}=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax`),
+    `${LEGACY_CLEARED}=1; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax`,
+  ];
+};
+
 // The server rebuilds request URLs (DPoP proofs, OAuth, pairing) from Host and X-Forwarded-Proto,
 // so a TLS request must say so, and a DPoP-signed one (the mobile app) keeps its Host: otherwise
 // the proof, signed for https://<this front>, fails as an invalid credential.
@@ -183,9 +197,11 @@ function handleRequest(req, res) {
     },
     (upstreamRes) => {
       const headers = { ...upstreamRes.headers };
-      if (headers["set-cookie"] !== undefined) {
-        headers["set-cookie"] = toBrowserSetCookies(headers["set-cookie"], req.socket.encrypted);
-      }
+      const setCookies = [
+        ...toBrowserSetCookies(headers["set-cookie"] ?? [], req.socket.encrypted),
+        ...legacyCookieClears(req),
+      ];
+      if (setCookies.length > 0) headers["set-cookie"] = setCookies;
       res.writeHead(upstreamRes.statusCode ?? 502, headers);
       upstreamRes.pipe(res);
     },
