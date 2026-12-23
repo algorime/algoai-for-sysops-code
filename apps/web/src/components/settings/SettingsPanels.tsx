@@ -64,6 +64,7 @@ import {
 import { ProviderModelPicker } from "../chat/ProviderModelPicker";
 import { TraitsPicker } from "../chat/TraitsPicker";
 import { isElectron } from "../../env";
+import { AlgoAiWelcomeContent } from "../AlgoAiWelcomeSplash";
 import { buildHostedChannelSelectionUrl, type HostedAppChannel } from "../../hostedPairing";
 import {
   readAppearanceModePreference,
@@ -2714,6 +2715,11 @@ export function AboutSettingsPanel() {
           }
         />
       </SettingsSection>
+
+      {/* AlgoAI for SysOps: the welcome screen's content, as wide as in its dialog so lines wrap alike. */}
+      <div className="mx-auto w-full max-w-xl border-2 border-transparent px-6 pt-6 pb-4">
+        <AlgoAiWelcomeContent />
+      </div>
     </SettingsPageContainer>
   );
 }

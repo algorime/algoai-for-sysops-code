@@ -72,6 +72,7 @@ The branded web client is served on `algodev01` at `https://100.100.0.12:3780` (
 | `algoai-v0.1.17-1` | `algoai/v0.1.17` | `v0.1.17`     | aligned to server 0.1.17; Android APK version code 29964051                 |
 | `algoai-v0.1.17-2` | `algoai/v0.1.17` | `v0.1.17`     | web front keeps its own browser session, apart from the server's port       |
 | `algoai-v0.1.17-3` | `algoai/v0.1.17` | `v0.1.17`     | front expires its old Secure session cookies, so `:3773` can pair again     |
+| `algoai-v0.1.17-4` | `algoai/v0.1.17` | `v0.1.17`     | welcome screen's content also at the bottom of Settings → About             |
 
 ## Changes
 
@@ -104,10 +105,12 @@ The branded web client is served on `algodev01` at `https://100.100.0.12:3780` (
 ### 4. Welcome screen on every page load
 
 - **What:** when the app finishes loading, a welcome screen opens over it: the "Built By Algorime" logo on a dark blue (`#13294B`) background, linked to https://www.algorime.it, the title "AlgoAI for SysOps/DevOps" and two lines: "The Algorime® AI environment for SysOps and DevOps activities that will change your project and development strategy. Enjoy it!" and "This is part of AlgoAI Privé, an AI platform for inference with distributed LLMs, built to keep your data truly private.". The screen has a 2 px dark blue border. It stays until the user presses Close; Escape and clicks outside do nothing. It shows again on each page load or reload, not when moving around inside the app.
+- **In Settings → About** (from `v0.1.17`): the same logo, title and two lines, without the border and the Close button, close the page under the Legal section, so the product's presentation stays reachable after the screen is closed. One component, `AlgoAiWelcomeContent`, renders them in both places.
 - **Why:** presents the product and Algorime every time the client is opened.
 - **Files:**
   - new: `apps/web/src/components/AlgoAiWelcomeSplash.tsx`, `assets/algorime/built-by-algorime-dark-blue.png` (996x397, the transparent "Built By Algorime" logo provided by Algorime on a rounded `#13294B` background; both versions are kept in the vault's `sources/`)
   - changed: `apps/web/src/routes/__root.tsx` (import and one line next to `ConfirmDialogHost`)
+  - changed: `apps/web/src/components/settings/SettingsPanels.tsx` (import, and `AlgoAiWelcomeContent` after the Legal section of `AboutSettingsPanel`)
 
 ### 5. The app's own messages use the new name
 
