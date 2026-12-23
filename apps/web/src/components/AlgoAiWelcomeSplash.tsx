@@ -13,8 +13,49 @@ const ALGORIME_DARK_BLUE = "#13294B";
 // Module state, so remounting the app shell does not show it again before the next page load.
 let closedThisPageLoad = false;
 
-export function AlgoAiWelcomeSplash() {
+// The welcome screen's logo, name and text, shown also at the bottom of Settings → About.
+export function AlgoAiWelcomeContent({
+  titleId,
+  descriptionId,
+}: {
+  readonly titleId?: string;
+  readonly descriptionId?: string;
+}) {
   const gt = useGT();
+  return (
+    <div className="flex flex-col items-center gap-6 text-center">
+      <a
+        href={ALGORIME_URL}
+        target="_blank"
+        rel="noreferrer noopener"
+        aria-label={gt`Algorime website`}
+        className="rounded-xl outline-hidden ring-ring focus-visible:ring-2 focus-visible:ring-inset"
+      >
+        <img src={builtByAlgorimeUrl} alt={gt`Built by Algorime`} className="h-28 w-auto" />
+      </a>
+      {/* The dialog title and description styles are too small for a welcome screen. */}
+      <h2 id={titleId} className="text-3xl leading-tight font-semibold tracking-tight">
+        <T>AlgoAI for SysOps/DevOps</T>
+      </h2>
+      <div id={descriptionId} className="flex flex-col gap-2 text-base text-muted-foreground">
+        <p>
+          <T>
+            The Algorime® AI environment for SysOps and DevOps activities that will change your
+            project and development strategy. Enjoy it!
+          </T>
+        </p>
+        <p>
+          <T>
+            This is part of AlgoAI Privé, an AI platform for inference with distributed LLMs, built
+            to keep your data truly private.
+          </T>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function AlgoAiWelcomeSplash() {
   const [open, setOpen] = useState(!closedThisPageLoad);
   const close = () => {
     closedThisPageLoad = true;
@@ -31,40 +72,11 @@ export function AlgoAiWelcomeSplash() {
         aria-labelledby="algoai-welcome-title"
         aria-describedby="algoai-welcome-description"
       >
-        <div className="flex flex-col items-center gap-6 px-6 pt-8 pb-2 text-center">
-          <a
-            href={ALGORIME_URL}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label={gt`Algorime website`}
-            className="rounded-xl outline-hidden ring-ring focus-visible:ring-2 focus-visible:ring-inset"
-          >
-            <img src={builtByAlgorimeUrl} alt={gt`Built by Algorime`} className="h-28 w-auto" />
-          </a>
-          {/* The dialog title and description styles are too small for a welcome screen. */}
-          <h2
-            id="algoai-welcome-title"
-            className="text-3xl leading-tight font-semibold tracking-tight"
-          >
-            <T>AlgoAI for SysOps/DevOps</T>
-          </h2>
-          <div
-            id="algoai-welcome-description"
-            className="flex flex-col gap-2 text-base text-muted-foreground"
-          >
-            <p>
-              <T>
-                The Algorime® AI environment for SysOps and DevOps activities that will change your
-                project and development strategy. Enjoy it!
-              </T>
-            </p>
-            <p>
-              <T>
-                This is part of AlgoAI Privé, an AI platform for inference with distributed LLMs,
-                built to keep your data truly private.
-              </T>
-            </p>
-          </div>
+        <div className="px-6 pt-8 pb-2">
+          <AlgoAiWelcomeContent
+            titleId="algoai-welcome-title"
+            descriptionId="algoai-welcome-description"
+          />
         </div>
         <AlertDialogFooter>
           <Button onClick={close}>
