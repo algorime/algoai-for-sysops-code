@@ -60,7 +60,7 @@ const PREVIEW_ASSETS = {
   androidNotificationColor: "#7565C7",
 } as const;
 
-// AlgoAI for SysOps: Algorime icons, generated from the 512 px Algorime icon kept in the vault's sources/.
+// AlgoAI for SysOps: Algorime icons, rendered from the 2026-12 series' flower SVGs kept in the vault's sources/.
 const ALGOAI_ASSETS = fromRepoRoot("assets/algorime/mobile");
 
 const RELEASE_ASSETS = {
