@@ -2,7 +2,7 @@
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 
-import builtByAlgorimeUrl from "../../../../assets/algorime/built-by-algorime-dark-blue.png";
+import builtByAlgorimeUrl from "../../../../assets/algorime/algorime-new-built-by-blu-scuro-912x325.png";
 import { AlertDialog, AlertDialogFooter, AlertDialogPopup } from "./ui/alert-dialog";
 import { Button } from "./ui/button";
 

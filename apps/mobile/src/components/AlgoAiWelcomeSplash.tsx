@@ -6,7 +6,7 @@ import { Linking, Modal, Pressable, View } from "react-native";
 
 import { AppText as Text } from "./ui/AppText";
 
-const BUILT_BY_ALGORIME_SOURCE = require("../../../../assets/algorime/built-by-algorime-dark-blue.png");
+const BUILT_BY_ALGORIME_SOURCE = require("../../../../assets/algorime/algorime-new-built-by-blu-scuro-912x325.png");
 const ALGORIME_URL = "https://www.algorime.it";
 // Background of the Built By Algorime logo, also used for the screen's border and button.
 const ALGORIME_DARK_BLUE = "#13294B";
@@ -40,7 +40,7 @@ export function AlgoAiWelcomeSplash() {
               source={BUILT_BY_ALGORIME_SOURCE}
               accessibilityLabel={gt`Built by Algorime`}
               contentFit="contain"
-              style={{ width: 240, height: 96 }}
+              style={{ width: 270, height: 96 }}
             />
           </Pressable>
           <Text
