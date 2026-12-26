@@ -2,13 +2,13 @@
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 
-import builtByAlgorimeUrl from "../../../../assets/algorime/algorime-new-built-by-blu-scuro-912x325.png";
+import builtByAlgorimeUrl from "../../../../assets/algorime/algorime-new-built-by-sfondo-t3-912x325.png";
 import { AlertDialog, AlertDialogFooter, AlertDialogPopup } from "./ui/alert-dialog";
 import { Button } from "./ui/button";
 
 const ALGORIME_URL = "https://www.algorime.it";
 // Background of the Built By Algorime logo, also used for the screen's border.
-const ALGORIME_DARK_BLUE = "#13294B";
+const ALGORIME_DARK_BLUE = "#17212B";
 
 // Module state, so remounting the app shell does not show it again before the next page load.
 let closedThisPageLoad = false;

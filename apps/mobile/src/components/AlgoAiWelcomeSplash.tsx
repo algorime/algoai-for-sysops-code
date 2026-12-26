@@ -6,10 +6,10 @@ import { Linking, Modal, Pressable, View } from "react-native";
 
 import { AppText as Text } from "./ui/AppText";
 
-const BUILT_BY_ALGORIME_SOURCE = require("../../../../assets/algorime/algorime-new-built-by-blu-scuro-912x325.png");
+const BUILT_BY_ALGORIME_SOURCE = require("../../../../assets/algorime/algorime-new-built-by-sfondo-t3-912x325.png");
 const ALGORIME_URL = "https://www.algorime.it";
 // Background of the Built By Algorime logo, also used for the screen's border and button.
-const ALGORIME_DARK_BLUE = "#13294B";
+const ALGORIME_DARK_BLUE = "#17212B";
 
 // Module state, so remounting the app shell does not show it again before the next launch.
 let closedThisLaunch = false;
