@@ -6,7 +6,7 @@ import { Linking, Modal, Pressable, View } from "react-native";
 
 import { AppText as Text } from "./ui/AppText";
 
-const BUILT_BY_ALGORIME_SOURCE = require("../../../../assets/algorime/algorime-new-built-by-sfondo-t3-912x325.png");
+const BUILT_BY_ALGORIME_SOURCE = require("../../../../assets/algorime/algorime-new-built-by-sfondo-t3-912x325-tm.png");
 const ALGORIME_URL = "https://www.algorime.it";
 // Background of the Built By Algorime logo, also used for the screen's border and button.
 const ALGORIME_DARK_BLUE = "#17212B";
@@ -52,7 +52,7 @@ export function AlgoAiWelcomeSplash() {
           <View className="gap-2">
             <Text className="text-center text-base text-foreground-muted">
               <T>
-                The Algorime® AI environment for SysOps and DevOps activities that will change your
+                The Algorime™ AI environment for SysOps and DevOps activities that will change your
                 project and development strategy. Enjoy it!
               </T>
             </Text>

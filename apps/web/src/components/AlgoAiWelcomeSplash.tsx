@@ -2,7 +2,7 @@
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 
-import builtByAlgorimeUrl from "../../../../assets/algorime/algorime-new-built-by-sfondo-t3-912x325.png";
+import builtByAlgorimeUrl from "../../../../assets/algorime/algorime-new-built-by-sfondo-t3-912x325-tm.png";
 import { AlertDialog, AlertDialogFooter, AlertDialogPopup } from "./ui/alert-dialog";
 import { Button } from "./ui/button";
 
@@ -40,7 +40,7 @@ export function AlgoAiWelcomeContent({
       <div id={descriptionId} className="flex flex-col gap-2 text-base text-muted-foreground">
         <p>
           <T>
-            The Algorime® AI environment for SysOps and DevOps activities that will change your
+            The Algorime™ AI environment for SysOps and DevOps activities that will change your
             project and development strategy. Enjoy it!
           </T>
         </p>
