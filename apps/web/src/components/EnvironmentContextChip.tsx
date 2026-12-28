@@ -32,7 +32,9 @@ export function EnvironmentContextChip(props: {
           <ContextChipLabel>{label}</ContextChipLabel>
         </ContextChip>
       }
-      label={knownLabel !== null ? gt`T3 Code environment` : gt`Machine not in this app`}
+      label={
+        knownLabel !== null ? gt`AlgoAI for SysOps/DevOps environment` : gt`Machine not in this app`
+      }
     />
   );
 }
