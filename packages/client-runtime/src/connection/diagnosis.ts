@@ -201,7 +201,7 @@ function steps(
       ];
     case "sign_in_missing":
       return [
-        resolve(msg("Reload or restart T3 Code on this device.")),
+        resolve(msg("Reload or restart AlgoAI for SysOps/DevOps on this device.")),
         resolve(msg("If it still does not load, sign in to T3 Connect again in Settings.")),
       ];
     case "approval_pending": {
