@@ -18,6 +18,7 @@ import { EnvironmentMachineSymbol } from "../../components/EnvironmentMachineSym
 import { Button } from "../../components/ui/Button";
 import { IconButton } from "../../components/ui/IconButton";
 import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
+import { FRONT_URL } from "../../lib/algoaiServer";
 import { cn } from "../../lib/cn";
 import type { ConnectedEnvironmentSummary } from "../../state/remote-runtime-types";
 import { serverEnvironment } from "../../state/server";
@@ -265,7 +266,7 @@ export function ConnectionEnvironmentRow(props: {
               autoCapitalize="none"
               autoCorrect={false}
               keyboardType="url"
-              placeholder="192.168.1.100:8080"
+              placeholder={FRONT_URL}
               value={url}
               onChangeText={setUrl}
             />

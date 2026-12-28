@@ -1,17 +1,18 @@
 // AlgoAI for SysOps: the web front's address. Phones paired before it saved the front's IP or name
 // on port 3780.
 const FRONT_NAME = "algoai.algorime.ai";
+export const FRONT_URL = `https://${FRONT_NAME}`;
 const OLD_FRONT = /(http|ws)s?:\/\/(?:100\.100\.0\.12|algoai\.algorime\.ai):3780(?!\d)/g;
 
 const FRONT_CHECK_TIMEOUT_MS = 2_500;
 
-export const APK_URL = `https://${FRONT_NAME}/downloads/algoai-for-sysops-latest.apk`;
+export const APK_URL = `${FRONT_URL}/downloads/algoai-for-sysops-latest.apk`;
 
 async function frontAnswersByName(): Promise<boolean> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), FRONT_CHECK_TIMEOUT_MS);
   try {
-    const response = await fetch(`https://${FRONT_NAME}/.well-known/t3/environment`, {
+    const response = await fetch(`${FRONT_URL}/.well-known/t3/environment`, {
       signal: controller.signal,
     });
     return response.ok;
