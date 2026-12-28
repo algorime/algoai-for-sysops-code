@@ -146,16 +146,36 @@ function serveDownload(req, res, pathname) {
 const isDownload = (pathname) =>
   downloadsRoot !== null && (pathname === "/downloads" || pathname.startsWith("/downloads/"));
 
+// The host's zone, read each time: Node keeps the one it started with. The clients show times in it.
+function hostTimeZone() {
+  try {
+    const [, zone] = NodeFS.realpathSync("/etc/localtime").split("/zoneinfo/");
+    return /^[\w+/-]+$/.test(zone ?? "") ? zone : "UTC";
+  } catch {
+    return "UTC";
+  }
+}
+
+function servePage(req, res) {
+  const page = NodeFS.readFileSync(NodePath.join(distRoot, "index.html"), "utf8").replace(
+    "<head>",
+    `<head><meta name="algoai-time-zone" content="${hostTimeZone()}" />`,
+  );
+  res.writeHead(200, { "content-type": CONTENT_TYPES[".html"], "cache-control": "no-cache" });
+  res.end(req.method === "HEAD" ? undefined : page);
+}
+
 function serveStatic(req, res, pathname) {
-  let filePath = NodePath.join(distRoot, decodeURIComponent(pathname));
+  const filePath = NodePath.join(distRoot, decodeURIComponent(pathname));
   if (
     !filePath.startsWith(distRoot + NodePath.sep) ||
     !NodeFS.existsSync(filePath) ||
     NodeFS.statSync(filePath).isDirectory()
   ) {
     // Client-side routes all render the SPA shell.
-    filePath = NodePath.join(distRoot, "index.html");
+    return servePage(req, res);
   }
+  if (filePath === NodePath.join(distRoot, "index.html")) return servePage(req, res);
   const isHashedAsset = pathname.startsWith("/assets/");
   res.writeHead(200, {
     "content-type": CONTENT_TYPES[NodePath.extname(filePath)] ?? "application/octet-stream",
@@ -195,6 +215,10 @@ function handleRequest(req, res) {
       return res.end();
     }
     return serveDownload(req, res, pathname);
+  }
+  if (pathname === "/algoai/time-zone") {
+    res.writeHead(200, { "content-type": CONTENT_TYPES[".txt"], "cache-control": "no-store" });
+    return res.end(hostTimeZone());
   }
   const prefix = proxiedPrefix(pathname);
   if (!prefix) {

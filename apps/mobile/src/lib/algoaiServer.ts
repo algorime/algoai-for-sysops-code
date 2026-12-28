@@ -8,19 +8,26 @@ const FRONT_CHECK_TIMEOUT_MS = 2_500;
 
 export const APK_URL = `${FRONT_URL}/downloads/algoai-for-sysops-latest.apk`;
 
-async function frontAnswersByName(): Promise<boolean> {
+async function askFront(path: string): Promise<Response | null> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), FRONT_CHECK_TIMEOUT_MS);
   try {
-    const response = await fetch(`${FRONT_URL}/.well-known/t3/environment`, {
-      signal: controller.signal,
-    });
-    return response.ok;
+    const response = await fetch(`${FRONT_URL}${path}`, { signal: controller.signal });
+    return response.ok ? response : null;
   } catch {
-    return false;
+    return null;
   } finally {
     clearTimeout(timeout);
   }
+}
+
+const frontAnswersByName = async () => (await askFront("/.well-known/t3/environment")) !== null;
+
+/** The server's IANA time zone, or null while the front does not say it. */
+export async function serverTimeZone(): Promise<string | null> {
+  const text = await (await askFront("/algoai/time-zone"))?.text().catch(() => "");
+  const zone = text?.trim() ?? "";
+  return /^[\w+/-]+$/.test(zone) ? zone : null;
 }
 
 /**

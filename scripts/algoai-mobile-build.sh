@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds the AlgoAI for SysOps Android app (apps/mobile, production variant) as a signed APK, for
 # installing by hand (see ALGOAI.md, change 10). Run it from the worktree of the branch to build.
-#   scripts/algoai-mobile-build.sh            build, sign and copy the APK to $ALGOAI_APK_DIR
+#   scripts/algoai-mobile-build.sh            build and sign the APK into $ALGOAI_APK_NEXT_DIR
+#   scripts/algoai-mobile-build.sh --publish  offer that APK to every phone, after the human's ok
 # Needs a JDK 17 and the Android SDK (ALGOAI_JAVA_HOME, ALGOAI_ANDROID_HOME) and the release
 # keystore with its password file (ALGOAI_ANDROID_KEYSTORE, ALGOAI_ANDROID_KEYSTORE_PASSWORD_FILE).
 set -euo pipefail
@@ -17,11 +18,25 @@ repo="$(cd "$(git -C "$root" rev-parse --git-common-dir)/.." && pwd)"
 vault="${ALGOAI_VAULT_DIR:-$(dirname "$repo")/algoai-for-sysops}"
 keystore="${ALGOAI_ANDROID_KEYSTORE:-$vault/secrets/algoai-android/algoai-release.jks}"
 password_file="${ALGOAI_ANDROID_KEYSTORE_PASSWORD_FILE:-$vault/secrets/algoai-android/keystore-password}"
-apk_dir="${ALGOAI_APK_DIR:-$(dirname "$repo")/$(basename "$repo")-apk}"
+published_dir="${ALGOAI_APK_DIR:-$(dirname "$repo")/$(basename "$repo")-apk}"
+apk_dir="${ALGOAI_APK_NEXT_DIR:-$published_dir-next}"
 abis="${ALGOAI_ANDROID_ABIS:-arm64-v8a}"
 
 log() { printf 'algoai-mobile-build: %s\n' "$*" >&2; }
 die() { log "$*"; exit 2; }
+
+# The web front serves only published_dir, whose `latest` link every app compares itself with.
+if [ "${1:-}" = "--publish" ]; then
+  apk="$(readlink -f "$apk_dir/algoai-for-sysops-latest.apk")" && [ -f "$apk" ] ||
+    die "no built APK in $apk_dir"
+  mkdir -p "$published_dir"
+  mv "$apk" "$published_dir/"
+  rm "$apk_dir/algoai-for-sysops-latest.apk"
+  ln -sfn "$(basename "$apk")" "$published_dir/algoai-for-sysops-latest.apk"
+  log "published $(basename "$apk")"
+  exit 0
+fi
+[ $# -eq 0 ] || die "unknown option $1"
 
 [ -x "$JAVA_HOME/bin/java" ] || die "no JDK at $JAVA_HOME"
 [ -d "$ANDROID_HOME/cmdline-tools" ] || die "no Android SDK at $ANDROID_HOME"
@@ -58,5 +73,5 @@ rm -f "$out.tmp" "$out.idsig"
 ln -sfn "$(basename "$out")" "$apk_dir/algoai-for-sysops-latest.apk"
 # Served next to the APK (see ALGOAI.md, change 2), so phones can trust the web front's HTTPS.
 ca="$vault/secrets/algoai-web-tls/algorime-algoai-ca.crt"
-[ -f "$ca" ] && cp "$ca" "$apk_dir/"
-log "signed APK: $out"
+[ ! -d "$published_dir" ] || [ ! -f "$ca" ] || cp "$ca" "$published_dir/"
+log "signed APK, not published: $out"

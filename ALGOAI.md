@@ -35,7 +35,8 @@ Then, by hand:
 - Look for new upstream text in which the app calls itself "T3 Code", and classify it as change 5 does.
 - Check the installed web app's title bar in Edge and Chrome, as change 12 says.
 - Check the server's address (change 16): `systemctl --user show t3code algoai-web -p EnvironmentFiles` names `~/.config/algoai/server.env` for both, no unit sets the IP itself (`grep -rn 'T3CODE_HOST=' ~/.config/systemd/user` finds nothing), and `https://algoai.algorime.ai` and port 3780 both answer with a valid certificate. The IP itself changes only with the steps of change 16.
-- Build the Android app (change 10). Its APK is offered to every phone as soon as it is signed (change 16).
+- Build the Android app (change 10), then ask the human before publishing it with `--publish` (change 16).
+- Check that times show in the server's zone in both clients (change 17): `https://algoai.algorime.ai/algoai/time-zone` answers the host's zone, and upstream's new code reads times through `Date` and `Intl`.
 - Add the deploy row to this file, push the branch and tag to `origin`, cherry-pick any new commits onto `main`, and update the vault.
 
 Every hour a systemd user timer (in `scripts/systemd/`, see change 8) runs `scripts/algoai-update.sh --notify`: when the versions differ, it opens an issue in the vault repo (once), so a server update is not missed. Users of the web client see the mismatch too, in the banner of change 9.
@@ -233,6 +234,15 @@ The branded web client is served on `algodev01` at `https://algoai.algorime.ai` 
   2. Give `algodev01` the new IP. In Nebula the IP is part of the host's certificate.
   3. Change the line in `server.env`, then `systemctl --user restart t3code algoai-web`, from a shell outside T3 Code: it stops the running agents.
   4. Update the DNS record of `algoai.algorime.ai`. Reissue the server certificate only if HTTPS must also work on the new IP.
-- **Publishing:** `algoai-mobile-build.sh` moves the `latest` link as soon as an APK is signed, so every app offers it from then on.
+- **Publishing is a separate step, only after the human's confirmation:** `scripts/algoai-mobile-build.sh` leaves the signed APK in `algoai-for-sysops-code-apk-next/`, which is not served; `scripts/algoai-mobile-build.sh --publish` moves it to `algoai-for-sysops-code-apk/` and points `latest` at it, and from then on every app offers it.
 - **Why:** asked by the human ([#22](https://github.com/algorime/algoai-for-sysops/issues/22), [#23](https://github.com/algorime/algoai-for-sysops/issues/23)): the app had no way to learn of a new APK, and the IP was the only address.
 - **Files:** new: `apps/mobile/src/lib/algoaiServer.ts` and its test, `apps/mobile/src/features/app-store/useInstallStoreUpdate.ts`; changed: `apps/mobile/src/features/app-store/storeUpdate.ts` and `StoreUpdateToast.tsx`, `apps/mobile/src/connection/catalog-store.ts`, `apps/mobile/src/features/settings/SettingsAboutRouteScreen.tsx`, `apps/mobile/app.config.ts` (permission to install packages), `scripts/algoai-web.mjs` (`--public-host`, repeated `--listen`), `scripts/algoai-update.sh` (address it checks).
+
+### 17. Times in the server's time zone (from `v0.1.18`)
+
+- **What:** the web client and the Android app show and take every time in the time zone of the server's host, not of the browser or the phone. The zone is set with `sudo timedatectl set-timezone <zone>` on `algodev01`, `Europe/Rome` since 2026-12-28; the T3 server follows the change without a restart.
+- **How they learn it:** the T3 server names its zone only in the list of scheduled tasks, so the web front reads `/etc/localtime`, writes the zone in the page (`<meta name="algoai-time-zone">`) and serves it at `/algoai/time-zone`.
+- **Web:** a page cannot choose its zone, so `apps/web/src/algoaiTimeZone.ts`, loaded before the rest, replaces the local-time methods of `Date` and the default zone of `Intl.DateTimeFormat`. Upstream's code stays as it is. The page asks for the zone again each time it is shown. Web workers, such as those of the document viewers, keep the browser's zone.
+- **Android:** the app saves the zone when it starts and when it returns to the foreground. At the next start a content provider gives it to the whole process before anything else runs, so the native date pickers and the widgets use it too. A new zone therefore shows from the next start, and the very first start uses the phone's.
+- **Why:** asked by the human ([#24](https://github.com/algorime/algoai-for-sysops/issues/24)).
+- **Files:** new: `apps/web/src/algoaiTimeZone.ts` with its test, `apps/web/src/algoaiTimeZoneStart.ts`, `apps/mobile/src/lib/algoaiTimeZone.ts`, `apps/mobile/modules/t3-native-controls/android/src/main/java/expo/modules/t3nativecontrols/AlgoaiTimeZone.kt`; changed: `apps/web/src/main.tsx`, `apps/mobile/src/App.tsx`, `apps/mobile/src/lib/algoaiServer.ts`, the module's `AndroidManifest.xml` and `expo-module.config.json`, `scripts/algoai-web.mjs`, `scripts/algoai-update.sh` (ignores the added tag when it compares the page).

@@ -113,7 +113,9 @@ log "switching $SERVICE to $worktree"
 ln -sfn "$worktree" "$current_link"
 systemctl --user restart "$SERVICE"
 sleep 3
-if ! curl -fsk "$WEB_URL/" | cmp -s - apps/web/dist/index.html; then
+# The front adds the server's time zone to the page.
+if ! curl -fsk "$WEB_URL/" | sed 's#<meta name="algoai-time-zone" [^>]*>##' |
+  cmp -s - apps/web/dist/index.html; then
   ln -sfn "$parent/$name-v$client" "$current_link"
   systemctl --user restart "$SERVICE"
   die "$WEB_URL did not serve the new build; switched back to $client"

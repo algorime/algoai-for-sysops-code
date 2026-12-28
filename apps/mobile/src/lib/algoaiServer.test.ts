@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vite-plus/test";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { newerApk, withFrontName } from "./algoaiServer";
+import { newerApk, serverTimeZone, withFrontName } from "./algoaiServer";
 
 const yes = () => Promise.resolve(true);
 const no = () => Promise.resolve(false);
@@ -37,6 +37,27 @@ describe("withFrontName", () => {
   it("does not look for the name when nothing uses an old address", async () => {
     const other = '{"httpBaseUrl":"https://algoai.algorime.ai"}';
     expect(await withFrontName(other, () => Promise.reject(new Error("asked")))).toBe(other);
+  });
+});
+
+describe("serverTimeZone", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const answer = (response: () => Response) => vi.stubGlobal("fetch", async () => response());
+
+  it("reads the zone the front serves", async () => {
+    answer(() => new Response("Europe/Rome\n"));
+    expect(await serverTimeZone()).toBe("Europe/Rome");
+  });
+
+  it("is null without a usable answer", async () => {
+    answer(() => new Response("<!doctype html>"));
+    expect(await serverTimeZone()).toBeNull();
+    answer(() => new Response("", { status: 502 }));
+    expect(await serverTimeZone()).toBeNull();
+    answer(() => {
+      throw new Error("offline");
+    });
+    expect(await serverTimeZone()).toBeNull();
   });
 });
 
