@@ -1,0 +1,10 @@
+[Unit]
+Description=AlgoAI for SysOps: renew the web client's public certificate, open a vault issue on a problem
+
+[Service]
+Type=oneshot
+# lego's settings and the path of the DNS credential (ALGOAI.md, change 18).
+EnvironmentFile=%h/.config/algoai/tls.env
+WorkingDirectory=%h/.t3/projects/algoai-for-sysops-code-current
+ExecStart=%h/.t3/projects/algoai-for-sysops-code-current/scripts/algoai-tls-renew.sh --notify
+TimeoutStartSec=30min

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Serves this fork's web build in front of an existing T3 Code server, proxying its routes.
-// HTTPS with --tls-cert/--tls-key; --redirect-http redirects plain HTTP on the same port;
+// HTTPS with --tls-cert/--tls-key, read again when the files change; --redirect-http redirects plain HTTP on the same port;
 // --listen can be repeated; --public-host sends pages opened by another address to that name;
 // --downloads serves a folder at /downloads/, over HTTP too (phones fetch the CA cert there).
 import * as NodeFS from "node:fs";
@@ -198,13 +198,11 @@ function serveStatic(req, res, pathname) {
 if ((values["tls-cert"] === undefined) !== (values["tls-key"] === undefined)) {
   throw new Error("--tls-cert and --tls-key must be given together.");
 }
-const tls =
-  values["tls-cert"] === undefined
-    ? null
-    : {
-        cert: NodeFS.readFileSync(values["tls-cert"]),
-        key: NodeFS.readFileSync(values["tls-key"]),
-      };
+const readTls = () => ({
+  cert: NodeFS.readFileSync(values["tls-cert"]),
+  key: NodeFS.readFileSync(values["tls-key"]),
+});
+const tls = values["tls-cert"] === undefined ? null : readTls();
 
 // Only page navigations move: apps and pages already open on the old address keep working.
 // Temporary (302), so taking the option away takes effect at once.
@@ -289,6 +287,21 @@ function handleUpgrade(req, socket, head) {
 
 const httpsServer =
   tls === null ? null : NodeHttps.createServer(tls, handleRequest).on("upgrade", handleUpgrade);
+// A renewed certificate serves new connections without a restart, which would drop the open ones.
+// A pair that does not load, such as one half written, leaves the current one in use.
+if (httpsServer !== null) {
+  const reloadTls = () => {
+    try {
+      httpsServer.setSecureContext(readTls());
+      console.log("AlgoAI web loaded the changed certificate");
+    } catch (error) {
+      console.error(`AlgoAI web keeps its certificate, the changed one fails: ${error.message}`);
+    }
+  };
+  for (const file of [values["tls-cert"], values["tls-key"]]) {
+    NodeFS.watchFile(file, { interval: 10_000 }, reloadTls);
+  }
+}
 // Browsers keep settings per origin, so plain HTTP only points at the HTTPS one.
 const httpServer =
   httpsServer === null

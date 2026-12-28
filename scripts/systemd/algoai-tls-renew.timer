@@ -1,0 +1,10 @@
+[Unit]
+Description=Twice-daily renewal check of the AlgoAI for SysOps public certificate
+
+[Timer]
+OnCalendar=*-*-* 06,18:20
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

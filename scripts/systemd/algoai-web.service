@@ -9,7 +9,7 @@ Type=simple
 # Sets T3CODE_HOST, the address, shared with t3code.service (ALGOAI.md, change 16).
 EnvironmentFile=%h/.config/algoai/server.env
 WorkingDirectory=%h/.t3/projects/algoai-for-sysops-code-current
-ExecStart=%h/.local/share/skills-node/bin/node scripts/algoai-web.mjs --listen ${T3CODE_HOST}:443 --backend ${T3CODE_HOST}:3773 --tls-cert %h/.t3/projects/algoai-for-sysops/secrets/algoai-web-tls/server.crt --tls-key %h/.t3/projects/algoai-for-sysops/secrets/algoai-web-tls/server.key --redirect-http --public-host algoai.algorime.ai --downloads %h/.t3/projects/algoai-for-sysops-code-apk
+ExecStart=%h/.local/share/skills-node/bin/node scripts/algoai-web.mjs --listen ${T3CODE_HOST}:443 --backend ${T3CODE_HOST}:3773 --tls-cert %h/.t3/projects/algoai-for-sysops/secrets/algoai-public-tls/certificates/public.crt --tls-key %h/.t3/projects/algoai-for-sysops/secrets/algoai-public-tls/certificates/public.key --redirect-http --public-host algoai.algorime.ai --downloads %h/.t3/projects/algoai-for-sysops-code-apk
 Restart=always
 RestartSec=5
 
