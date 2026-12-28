@@ -12,7 +12,7 @@ import * as NodeUtil from "node:util";
 
 const { values } = NodeUtil.parseArgs({
   options: {
-    listen: { type: "string", multiple: true, default: ["100.100.0.12:3780"] },
+    listen: { type: "string", multiple: true, default: ["100.100.0.12:443"] },
     backend: { type: "string", default: "100.100.0.12:3773" },
     dist: { type: "string", default: NodePath.join(import.meta.dirname, "../apps/web/dist") },
     "tls-cert": { type: "string" },
