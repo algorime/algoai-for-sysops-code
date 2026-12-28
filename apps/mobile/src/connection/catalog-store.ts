@@ -12,6 +12,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import { translatableDetail } from "@t3tools/client-runtime/errors";
+import { withFrontName } from "../lib/algoaiServer";
 import * as MobileSecureStorage from "../persistence/mobile-secure-storage";
 import { migrateLegacyConnectionCatalog } from "./migration";
 
@@ -102,7 +103,10 @@ export const make = Effect.fn("mobile.connectionStorage.makeCatalogStore")(funct
     if (Option.isSome(cached)) {
       return cached.value;
     }
-    const raw = yield* getItem(CONNECTION_CATALOG_KEY);
+    const saved = yield* getItem(CONNECTION_CATALOG_KEY);
+    // AlgoAI for SysOps: the web front is reached by name, once it answers by it.
+    const raw = saved === null ? null : yield* Effect.promise(() => withFrontName(saved));
+    if (raw !== null && raw !== saved) yield* setItem(CONNECTION_CATALOG_KEY, raw);
     let catalog: ConnectionCatalogDocumentType;
     if (raw !== null && raw.trim() !== "") {
       catalog = yield* decodeCatalog(raw).pipe(

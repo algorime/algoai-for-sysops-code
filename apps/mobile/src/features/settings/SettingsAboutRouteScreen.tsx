@@ -1,3 +1,4 @@
+import { useAtomValue } from "@effect/atom-react";
 import { T, useGT } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
@@ -17,6 +18,8 @@ import {
   registerHiddenUpdateTap,
   runAppUpdateCheck,
 } from "../updates/app-updates";
+import { storeUpdateAtom } from "../app-store/storeUpdate";
+import { useInstallStoreUpdate } from "../app-store/useInstallStoreUpdate";
 import { SettingsRow } from "./components/SettingsRow";
 import { SettingsSection } from "./components/SettingsSection";
 import { SettingsScreen } from "./components/SettingsScreen";
@@ -53,6 +56,8 @@ function AppSettingsSection() {
   const confirmationExpired = useDeadlinePassed(checkState.settledUntil);
   const updateState =
     checkState.state === "current" && confirmationExpired ? "idle" : checkState.state;
+  const apkUpdate = useAtomValue(storeUpdateAtom);
+  const installApkUpdate = useInstallStoreUpdate();
   const updateInFlight = useRef(false);
   const hiddenUpdateTapCount = useRef(0);
 
@@ -132,6 +137,13 @@ function AppSettingsSection() {
 
   return (
     <SettingsSection title="AlgoAI for SysOps/DevOps">
+      {apkUpdate === null ? null : (
+        <SettingsRow
+          icon="arrow.down.circle"
+          label={gt`Update available`}
+          onPress={installApkUpdate}
+        />
+      )}
       <SettingsRow icon="internaldrive" label={gt`Client Storage`} target="SettingsClientStorage" />
       <SettingsRow icon="stethoscope" label={gt`Diagnostics`} target="SettingsDiagnostics" />
       <SettingsRow

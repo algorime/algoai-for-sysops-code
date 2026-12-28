@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Serves this fork's web build in front of an existing T3 Code server, proxying its routes.
-// HTTPS with --tls-cert/--tls-key; --redirect-http redirects plain HTTP on the same port.
+// HTTPS with --tls-cert/--tls-key; --redirect-http redirects plain HTTP on the same port;
+// --public-host sends pages opened by another address, such as the IP, to that name;
 // --downloads serves a folder at /downloads/, over HTTP too (phones fetch the CA cert there).
-//   node scripts/algoai-web.mjs --listen 100.100.0.12:3780 --backend 100.100.0.12:3773
 import * as NodeFS from "node:fs";
 import * as NodeHttp from "node:http";
 import * as NodeHttps from "node:https";
@@ -19,6 +19,7 @@ const { values } = NodeUtil.parseArgs({
     "tls-key": { type: "string" },
     "redirect-http": { type: "boolean", default: false },
     downloads: { type: "string" },
+    "public-host": { type: "string" },
   },
 });
 
@@ -175,6 +176,17 @@ const tls =
         key: NodeFS.readFileSync(values["tls-key"]),
       };
 
+// Only page navigations move: apps and pages already open on the old address keep working.
+// Temporary (302), so taking the option away takes effect at once.
+const publicHost = values["public-host"];
+const opensPageElsewhere = (req) =>
+  publicHost !== undefined &&
+  req.socket.encrypted &&
+  req.method === "GET" &&
+  req.headers["sec-fetch-mode"] === "navigate" &&
+  req.headers["sec-fetch-dest"] === "document" &&
+  req.headers.host !== publicHost;
+
 function handleRequest(req, res) {
   const { pathname } = new URL(req.url, "http://localhost");
   if (isDownload(pathname)) {
@@ -185,7 +197,16 @@ function handleRequest(req, res) {
     return serveDownload(req, res, pathname);
   }
   const prefix = proxiedPrefix(pathname);
-  if (!prefix) return serveStatic(req, res, pathname);
+  if (!prefix) {
+    if (opensPageElsewhere(req)) {
+      res.writeHead(302, {
+        location: `https://${publicHost}${req.url}`,
+        "cache-control": "no-store",
+      });
+      return res.end();
+    }
+    return serveStatic(req, res, pathname);
+  }
 
   const upstream = NodeHttp.request(
     {
