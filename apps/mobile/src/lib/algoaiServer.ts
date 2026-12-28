@@ -1,6 +1,7 @@
-// AlgoAI for SysOps: the web front's address, by name. Phones paired before v0.1.18-6 saved its IP.
-const FRONT_IP = "100.100.0.12:3780";
-const FRONT_NAME = "algoai.algorime.ai:3780";
+// AlgoAI for SysOps: the web front's address. Phones paired before it saved the front's IP or name
+// on port 3780.
+const FRONT_NAME = "algoai.algorime.ai";
+const OLD_FRONT = /(http|ws)s?:\/\/(?:100\.100\.0\.12|algoai\.algorime\.ai):3780(?!\d)/g;
 
 const FRONT_CHECK_TIMEOUT_MS = 2_500;
 
@@ -22,19 +23,19 @@ async function frontAnswersByName(): Promise<boolean> {
 }
 
 /**
- * The saved connections (JSON) with the front's name in place of its IP. They stay as they are
- * while the name does not answer, so a phone whose DNS cannot resolve it keeps its connection.
+ * The saved connections (JSON) with the front's current address in place of the old ones. They stay
+ * as they are while it does not answer, so a phone that cannot reach it keeps its connection.
  */
 export async function withFrontName(
   savedConnections: string,
   answersByName: () => Promise<boolean> = frontAnswersByName,
 ): Promise<string> {
-  if (!savedConnections.includes(`://${FRONT_IP}`) || !(await answersByName())) {
+  if (savedConnections.search(OLD_FRONT) === -1 || !(await answersByName())) {
     return savedConnections;
   }
   return savedConnections.replaceAll(
-    /(https|wss|http|ws):\/\/100\.100\.0\.12:3780(?!\d)/g,
-    (_, scheme: string) => `${scheme}://${FRONT_NAME}`,
+    OLD_FRONT,
+    (_, scheme: string) => `${scheme}s://${FRONT_NAME}`,
   );
 }
 

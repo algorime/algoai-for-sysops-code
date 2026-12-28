@@ -14,18 +14,28 @@ describe("withFrontName", () => {
 
   it("moves the front's addresses to its name and leaves other ports alone", async () => {
     expect(JSON.parse(await withFrontName(saved, yes))).toEqual({
-      httpBaseUrl: "https://algoai.algorime.ai:3780/",
-      wsBaseUrl: "wss://algoai.algorime.ai:3780",
+      httpBaseUrl: "https://algoai.algorime.ai/",
+      wsBaseUrl: "wss://algoai.algorime.ai",
       server: "http://100.100.0.12:3773",
     });
+  });
+
+  it("moves the name on the old port, always to the encrypted address", async () => {
+    const old =
+      '["https://algoai.algorime.ai:3780/x","ws://100.100.0.12:3780","https://100.100.0.12:37801"]';
+    expect(JSON.parse(await withFrontName(old, yes))).toEqual([
+      "https://algoai.algorime.ai/x",
+      "wss://algoai.algorime.ai",
+      "https://100.100.0.12:37801",
+    ]);
   });
 
   it("keeps the IP while the name does not answer", async () => {
     expect(await withFrontName(saved, no)).toBe(saved);
   });
 
-  it("does not look for the name when nothing uses the IP", async () => {
-    const other = '{"httpBaseUrl":"https://algoai.algorime.ai:3780"}';
+  it("does not look for the name when nothing uses an old address", async () => {
+    const other = '{"httpBaseUrl":"https://algoai.algorime.ai"}';
     expect(await withFrontName(other, () => Promise.reject(new Error("asked")))).toBe(other);
   });
 });
