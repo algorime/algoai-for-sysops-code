@@ -1,3 +1,4 @@
+import "./algoaiTimeZoneStart";
 import { showBootError } from "./lib/bootError";
 import { chunkLoadState, handleChunkLoadErrors } from "./lib/chunkReloadGuard";
 
