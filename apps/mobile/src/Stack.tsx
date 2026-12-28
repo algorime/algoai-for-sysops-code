@@ -977,7 +977,7 @@ const RootStackConfig = createWorkspaceStackNavigator({
     }),
     Wrapped: createNativeStackScreen({
       screen: WrappedRouteScreen,
-      linking: "wrapped",
+      // AlgoAI for SysOps: T3 Code Wrapped is not offered (ALGOAI.md, change 14), so no link opens it.
       options: modalRoute({ header: "none" }),
     }),
     Welcome: createNativeStackScreen({
