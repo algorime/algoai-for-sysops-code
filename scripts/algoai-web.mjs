@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Serves this fork's web build in front of an existing T3 Code server, proxying its routes.
 // HTTPS with --tls-cert/--tls-key; --redirect-http redirects plain HTTP on the same port;
-// --public-host sends pages opened by another address, such as the IP, to that name;
+// --listen can be repeated; --public-host sends pages opened by another address to that name;
 // --downloads serves a folder at /downloads/, over HTTP too (phones fetch the CA cert there).
 import * as NodeFS from "node:fs";
 import * as NodeHttp from "node:http";
@@ -12,7 +12,7 @@ import * as NodeUtil from "node:util";
 
 const { values } = NodeUtil.parseArgs({
   options: {
-    listen: { type: "string", default: "100.100.0.12:3780" },
+    listen: { type: "string", multiple: true, default: ["100.100.0.12:3780"] },
     backend: { type: "string", default: "100.100.0.12:3773" },
     dist: { type: "string", default: NodePath.join(import.meta.dirname, "../apps/web/dist") },
     "tls-cert": { type: "string" },
@@ -27,7 +27,7 @@ const splitHostPort = (value) => {
   const index = value.lastIndexOf(":");
   return { host: value.slice(0, index), port: Number(value.slice(index + 1)) };
 };
-const listen = splitHostPort(values.listen);
+const listens = values.listen.map(splitHostPort);
 const backend = splitHostPort(values.backend);
 const distRoot = NodePath.resolve(values.dist);
 const downloadsRoot = values.downloads === undefined ? null : NodePath.resolve(values.downloads);
@@ -262,7 +262,7 @@ const httpServer =
     : NodeHttp.createServer((req, res) => {
         if (isDownload(new URL(req.url, "http://localhost").pathname))
           return handleRequest(req, res);
-        const host = req.headers.host ?? `${listen.host}:${listen.port}`;
+        const host = req.headers.host ?? `${listens[0].host}:${listens[0].port}`;
         res.writeHead(308, { location: `https://${host}${req.url}` });
         res.end();
       }).on("upgrade", (_req, socket) => socket.destroy());
@@ -278,15 +278,22 @@ function acceptHttpAndHttps(socket) {
   socket.on("error", () => socket.destroy());
 }
 
-const server =
-  httpsServer === null
-    ? httpServer
-    : values["redirect-http"]
-      ? NodeNet.createServer(acceptHttpAndHttps)
-      : httpsServer;
+const accept =
+  httpsServer !== null && values["redirect-http"]
+    ? acceptHttpAndHttps
+    : (socket) => (httpsServer ?? httpServer).emit("connection", socket);
 
-server.listen(listen.port, listen.host, () => {
-  console.log(
-    `AlgoAI web on ${httpsServer === null ? "http" : "https"}://${listen.host}:${listen.port}${server === httpsServer || httpsServer === null ? "" : " (http redirected)"} -> T3 server ${backend.host}:${backend.port}`,
-  );
+// The first address must work; another that cannot be opened (443 without the host's permission)
+// is only reported, so the front stays up on the first.
+listens.forEach(({ host, port }, index) => {
+  NodeNet.createServer(accept)
+    .on("error", (error) => {
+      console.error(`AlgoAI web cannot listen on ${host}:${port}: ${error.message}`);
+      if (index === 0) process.exit(1);
+    })
+    .listen(port, host, () => {
+      console.log(
+        `AlgoAI web on ${httpsServer === null ? "http" : "https"}://${host}:${port}${accept === acceptHttpAndHttps ? " (http redirected)" : ""} -> T3 server ${backend.host}:${backend.port}`,
+      );
+    });
 });

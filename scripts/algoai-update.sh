@@ -13,7 +13,7 @@ set -euo pipefail
 
 T3_HOME="${T3_HOME:-$HOME/.t3}"
 SERVICE="${ALGOAI_SERVICE:-algoai-web.service}"
-WEB_URL="${ALGOAI_WEB_URL:-https://algoai.algorime.ai:3780}"
+WEB_URL="${ALGOAI_WEB_URL:-https://algoai.algorime.ai}"
 VAULT_REPO="${ALGOAI_VAULT_REPO:-algorime/algoai-for-sysops}"
 export PATH="$HOME/.local/share/skills-node/bin:$PATH"
 unset T3CODE_HOST T3CODE_PORT T3CODE_HOME
