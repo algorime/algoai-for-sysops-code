@@ -34,6 +34,8 @@ Then, by hand:
 - Run `npm run -s check:changed -- v<new>` in the new worktree, and review the commits where a resolution was reused: the script names them.
 - Look for new upstream text in which the app calls itself "T3 Code", and classify it as change 5 does.
 - Check the installed web app's title bar in Edge and Chrome, as change 12 says.
+- Check the server's address (change 16): `systemctl --user show t3code algoai-web -p EnvironmentFiles` names `~/.config/algoai/server.env` for both, no unit sets the IP itself (`grep -rn 'T3CODE_HOST=' ~/.config/systemd/user` finds nothing), and `https://algoai.algorime.ai:3780` answers with a valid certificate. The IP itself changes only with the steps of change 16.
+- Build the Android app (change 10). Its APK is offered to every phone as soon as it is signed (change 16).
 - Add the deploy row to this file, push the branch and tag to `origin`, cherry-pick any new commits onto `main`, and update the vault.
 
 Every hour a systemd user timer (in `scripts/systemd/`, see change 8) runs `scripts/algoai-update.sh --notify`: when the versions differ, it opens an issue in the vault repo (once), so a server update is not missed. Users of the web client see the mismatch too, in the banner of change 9.
