@@ -1,3 +1,4 @@
+import { algoaiServerText } from "@t3tools/shared/algoaiServerText";
 import type { AssetResource } from "@t3tools/contracts/assets";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type {
@@ -657,8 +658,11 @@ export function turnItemOutputText(item: OrchestrationV2TurnItem): string | null
       const output = commandItemOutput(item);
       return output?.trim() ? output : null;
     }
-    case "dynamic_tool":
-      return item.outputOmitted === true ? null : dynamicToolOutputText(item);
+    case "dynamic_tool": {
+      if (item.outputOmitted === true) return null;
+      const output = dynamicToolOutputText(item);
+      return output !== null && item.status === "failed" ? algoaiServerText(output) : output;
+    }
     case "file_search":
       return (
         fileSearchFailureText(item) ??

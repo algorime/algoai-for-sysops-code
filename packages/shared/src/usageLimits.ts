@@ -1,3 +1,4 @@
+import { algoaiServerText } from "./algoaiServerText.ts";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
@@ -953,10 +954,10 @@ export function limitsNotice(
     return copy.needsUsageAccess();
   }
   if (limits.unavailable?.reason === "unsupported") {
-    return limits.unavailable.message ?? copy.unsupported();
+    return algoaiServerText(limits.unavailable.message ?? copy.unsupported());
   }
   if (limits.unavailable?.reason === "probeFailed") {
-    return limits.unavailable.message ?? copy.probeFailed();
+    return algoaiServerText(limits.unavailable.message ?? copy.probeFailed());
   }
   return limits.windows.length === 0 ? copy.noLimitsReported() : null;
 }

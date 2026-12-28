@@ -77,7 +77,8 @@ The branded web client is served on `algodev01` at `https://100.100.0.12:3780` (
 | `algoai-v0.1.18-1` | `algoai/v0.1.18` | `v0.1.18`     | aligned to server 0.1.18; no store checks on Android; APK 29974497          |
 | `algoai-v0.1.18-2` | `algoai/v0.1.18` | `v0.1.18`     | T3 Code Wrapped hidden                                                      |
 | `algoai-v0.1.18-3` | `algoai/v0.1.18` | `v0.1.18`     | MCP server, provider and usage-access texts renamed                         |
-| `algoai-v0.1.18-4` | `algoai/v0.1.18` | `v0.1.18`     | Built By and welcome text with ™, updated flower; APK rebuilt               |
+| `algoai-v0.1.18-4` | `algoai/v0.1.18` | `v0.1.18`     | Built By and welcome text with ™, updated flower                            |
+| `algoai-v0.1.18-5` | `algoai/v0.1.18` | `v0.1.18`     | four server messages name AlgoAI; APK rebuilt                               |
 
 ## Changes
 
@@ -209,3 +210,10 @@ The branded web client is served on `algodev01` at `https://100.100.0.12:3780` (
 - **What:** upstream's yearly summary "T3 Code Wrapped 2026" cannot be opened. Web: no sidebar button, no `/wrapped` command, no command palette entry, and the `/wrapped` address goes to the home page. Android: no card on the Usage screen, no `/wrapped` command, no command palette entry, no link. The feature's own code is kept, so upstream's changes to it still merge.
 - **Why:** it presents the app as T3 Code, with T3's mark and comparisons with all T3 Code users. Hidden at the human's request.
 - **Files:** `apps/web/src/components/sidebar/SidebarChrome.tsx`, `components/CommandPalette.tsx`, `components/chat/useComposerMenuItems.ts`, `routes/wrapped.tsx`, `state/wrappedNotice.ts`; `apps/mobile/src/Stack.tsx`, `features/keyboard/CommandPalette.tsx`, `features/threads/ThreadComposer.tsx`, `features/usage/UsageRouteScreen.tsx`.
+
+### 15. Messages of the official server name AlgoAI (from `v0.1.18`)
+
+- **What:** four new sentences written by T3's server are shown with "AlgoAI for SysOps/DevOps" in place of "T3 Code", on the web and Android: the two about Codex audio that could not be saved or delivered, the one about a provider with its own executable, and the one about a provider limiting usage checks. Only these exact sentences are rewritten, where the clients show them.
+- **Not covered:** the "Return to T3 Code" page after a ChatGPT sign-in. The server serves it on a local port of its own machine (`127.0.0.1`), so it never passes through the web front or the app.
+- **Why:** decided by the human for `v0.1.18`. The server is T3's official build, so its text can only be changed in the clients. If upstream rewords a sentence, it shows as upstream wrote it: check the list at each update.
+- **Files:** new: `packages/shared/src/algoaiServerText.ts` and its test; changed: `packages/shared/package.json` (export), `packages/shared/src/usageLimits.ts`, `packages/client-runtime/src/errors/translatable.ts`, `packages/client-runtime/src/work-log/itemDetail.ts`.
