@@ -83,6 +83,7 @@ The branded web client is served on `algodev01` at `https://algoai.algorime.ai` 
 | `algoai-v0.1.18-4` | `algoai/v0.1.18` | `v0.1.18`     | Built By and welcome text with ™, updated flower                                                             |
 | `algoai-v0.1.18-5` | `algoai/v0.1.18` | `v0.1.18`     | four server messages name AlgoAI; APK rebuilt                                                                |
 | `algoai-v0.1.18-6` | `algoai/v0.1.18` | `v0.1.18`     | server by name on port 443, its IP in one file; times in its zone; Android app offers new APKs; APK 29974668 |
+| `algoai-v0.1.18-7` | `algoai/v0.1.18` | `v0.1.18`     | the download page lists only the latest APK                                                                  |
 
 ## Changes
 
@@ -234,7 +235,7 @@ The branded web client is served on `algodev01` at `https://algoai.algorime.ai` 
   2. Give `algodev01` the new IP. In Nebula the IP is part of the host's certificate.
   3. Change the line in `server.env`, then `systemctl --user restart t3code algoai-web`, from a shell outside T3 Code: it stops the running agents.
   4. Update the DNS record of `algoai.algorime.ai`. Reissue the server certificate only if HTTPS must also work on the new IP.
-- **Publishing is a separate step, only after the human's confirmation:** `scripts/algoai-mobile-build.sh` leaves the signed APK in `algoai-for-sysops-code-apk-next/`, which is not served; `scripts/algoai-mobile-build.sh --publish` moves it to `algoai-for-sysops-code-apk/` and points `latest` at it, and from then on every app offers it.
+- **Publishing is a separate step, only after the human's confirmation:** `scripts/algoai-mobile-build.sh` leaves the signed APK in `algoai-for-sysops-code-apk-next/`, which is not served; `scripts/algoai-mobile-build.sh --publish` moves it to `algoai-for-sysops-code-apk/` and points `latest` at it, and from then on every app offers it. The fixed address to give people is `https://algoai.algorime.ai/downloads/algoai-for-sysops-latest.apk`; the download page lists that name with the version beside it, not the versioned file it points at, which the phone still sees as the downloaded file's name.
 - **Why:** asked by the human ([#22](https://github.com/algorime/algoai-for-sysops/issues/22), [#23](https://github.com/algorime/algoai-for-sysops/issues/23)): the app had no way to learn of a new APK, and the IP was the only address.
 - **Files:** new: `apps/mobile/src/lib/algoaiServer.ts` and its test, `apps/mobile/src/features/app-store/useInstallStoreUpdate.ts`; changed: `apps/mobile/src/features/app-store/storeUpdate.ts` and `StoreUpdateToast.tsx`, `apps/mobile/src/connection/catalog-store.ts`, `apps/mobile/src/features/settings/SettingsAboutRouteScreen.tsx`, `apps/mobile/app.config.ts` (permission to install packages), `scripts/algoai-web.mjs` (`--public-host`, repeated `--listen`), `scripts/algoai-update.sh` (address it checks).
 

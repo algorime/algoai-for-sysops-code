@@ -106,7 +106,7 @@ const CONTENT_TYPES = {
 
 const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 
-// /downloads/ lists the folder; a file is sent as an attachment, never the SPA shell.
+// /downloads/ lists the folder, a link such as `latest` in place of the file it points at; a file is sent as an attachment, never the SPA shell.
 function serveDownload(req, res, pathname) {
   const name = decodeURIComponent(pathname.slice("/downloads/".length));
   if (name === "") {
@@ -115,8 +115,18 @@ function serveDownload(req, res, pathname) {
           .filter((file) => !file.startsWith("."))
           .sort()
       : [];
+    const target = (file) =>
+      NodePath.basename(NodeFS.realpathSync(NodePath.join(downloadsRoot, file)));
+    const linked = new Map(
+      files.filter((file) => target(file) !== file).map((file) => [target(file), file]),
+    );
     const items = files
-      .map((file) => `<li><a href="${encodeURIComponent(file)}">${escapeHtml(file)}</a></li>`)
+      .filter((file) => !linked.has(file))
+      .map((file) => {
+        const version = /-(\d+(?:\.\d+)+-\d+)\.apk$/.exec(target(file))?.[1];
+        const note = version === undefined ? "" : ` (${version})`;
+        return `<li><a href="${encodeURIComponent(file)}">${escapeHtml(file)}</a>${escapeHtml(note)}</li>`;
+      })
       .join("");
     res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" });
     return res.end(
